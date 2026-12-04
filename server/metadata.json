@@ -1,0 +1,1414 @@
+{
+  "source": "https://odata.restaurant365.net/api/v2/views/$metadata",
+  "odataVersion": "4.0",
+  "entitySets": {
+    "Company": {
+      "entityType": "Company",
+      "key": [
+        "companyId"
+      ],
+      "fields": {
+        "companyId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "companyNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "comment": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        }
+      }
+    },
+    "GlAccount": {
+      "entityType": "GlAccount",
+      "key": [
+        "glAccountId"
+      ],
+      "fields": {
+        "glAccountAutoId": {
+          "type": "Edm.Int64",
+          "nullable": true
+        },
+        "glAccountId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "locationNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "locationName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "locationId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "legalEntityNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "legalEntityName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "legalEntityId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "attribute1Number": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "attribute1Name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "attribute1Id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "attribute2Number": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "attribute2Name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "attribute2Id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "glAccountNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "glTypeClass": {
+          "type": "Edm.Int32",
+          "nullable": true
+        },
+        "glType": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "operationalCategory": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        }
+      }
+    },
+    "Item": {
+      "entityType": "Item",
+      "key": [
+        "itemId"
+      ],
+      "fields": {
+        "itemId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "itemNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "category1": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "category2": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "category3": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        }
+      }
+    },
+    "Location": {
+      "entityType": "Location",
+      "key": [
+        "locationId"
+      ],
+      "fields": {
+        "locationId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "locationNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "legalEntityId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "legalEntityNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "legalEntityName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "attribute1Id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "attribute1Number": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "attribute1Name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "attribute2Id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "attribute2Number": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "attribute2Name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        }
+      }
+    },
+    "Transaction": {
+      "entityType": "Transaction",
+      "key": [
+        "transactionId"
+      ],
+      "fields": {
+        "transactionId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "locationId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "locationName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "date": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "transactionNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "type": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "companyId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "rowVersion": {
+          "type": "Edm.Int64",
+          "nullable": false
+        },
+        "isApproved": {
+          "type": "Edm.Boolean",
+          "nullable": false
+        },
+        "isTemplate": {
+          "type": "Edm.Boolean",
+          "nullable": false
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        }
+      }
+    },
+    "TransactionDetail": {
+      "entityType": "TransactionDetail",
+      "key": [
+        "transactionDetailId"
+      ],
+      "fields": {
+        "transactionDetailAutoId": {
+          "type": "Edm.Int64",
+          "nullable": true
+        },
+        "transactionDetailId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "transactionId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "locationId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "glAccountId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "itemId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "credit": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "debit": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "amount": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "quantity": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "previousCountTotal": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "adjustment": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "unitOfMeasureName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "bankReconciliation": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "bankDeposit": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "comment": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "rowType": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "rowVersion": {
+          "type": "Edm.Int64",
+          "nullable": false
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        }
+      }
+    },
+    "Employee": {
+      "entityType": "Employee",
+      "key": [
+        "employeeId"
+      ],
+      "fields": {
+        "employeeId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "fullName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "address1": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "address2": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "allowTextMessaging": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "birthdayDay": {
+          "type": "Edm.Int32",
+          "nullable": true
+        },
+        "birthdayMonth": {
+          "type": "Edm.Int32",
+          "nullable": true
+        },
+        "city": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "firstName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "hireDate": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "lastName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "middleName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "mobilePhone": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "multipleLocations": {
+          "type": "Edm.Int32",
+          "nullable": true
+        },
+        "payrollID": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "phoneNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "posid": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "state": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "zipCode": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "employeeLink": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "primaryLocation_id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "inactive": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "email": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "birthday": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        }
+      }
+    },
+    "JobTitle": {
+      "entityType": "JobTitle",
+      "key": [
+        "jobTitleId"
+      ],
+      "fields": {
+        "jobTitleId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "description": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "jobCode": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "payRate": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "payRate_Base": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "posid": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "glAccount_Id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "location_Id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "rating": {
+          "type": "Edm.Int32",
+          "nullable": true
+        },
+        "excludeFromSchedule": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "excludeFromPOSImport": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        }
+      }
+    },
+    "LaborDetail": {
+      "entityType": "LaborDetail",
+      "key": [
+        "laborId"
+      ],
+      "fields": {
+        "laborId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "labor": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "dateWorked": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "endTime": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "hours": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "payRate": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "payrate_Base": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "payrollStatus": {
+          "type": "Edm.Int32",
+          "nullable": true
+        },
+        "startTime": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "total": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "total_Base": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "employee_ID": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "r365Employee_ID": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "employeeJobTitle_ID": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "jobTitle_ID": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "location_ID": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "cateringEvent": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "tipDeclaredAmount": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "employee": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "payrollID": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "jobTitle": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "dateWorkedDateText": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "location": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "dailySalesSummaryId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        }
+      }
+    },
+    "PosEmployee": {
+      "entityType": "PosEmployee",
+      "key": [
+        "posEmployeeId"
+      ],
+      "fields": {
+        "posEmployeeId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "fullName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "posid": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "location_id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "employee_id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        }
+      }
+    },
+    "SalesDetail": {
+      "entityType": "SalesDetail",
+      "key": [
+        "salesdetailID"
+      ],
+      "fields": {
+        "salesdetailID": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "menuitem": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "amount": {
+          "type": "Edm.Decimal",
+          "nullable": false
+        },
+        "customerPOSText": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "date": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "quantity": {
+          "type": "Edm.Decimal",
+          "nullable": false
+        },
+        "void": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "company": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "location": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "salesID": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "salesAccount": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "category": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "houseAccountTransaction": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "transactionDetailID": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "cateringEvent": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "dailySalesSummaryId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "menuItemId": {
+          "type": "Edm.Int64",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        }
+      }
+    },
+    "SalesEmployee": {
+      "entityType": "SalesEmployee",
+      "key": [
+        "salesId"
+      ],
+      "fields": {
+        "salesId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "receiptNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "checkNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "comment": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "date": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": false
+        },
+        "dayOfWeek": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "dayPart": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "netSales": {
+          "type": "Edm.Decimal",
+          "nullable": false
+        },
+        "numberofGuests": {
+          "type": "Edm.Int32",
+          "nullable": false
+        },
+        "orderHour": {
+          "type": "Edm.Int32",
+          "nullable": false
+        },
+        "salesAmount": {
+          "type": "Edm.Decimal",
+          "nullable": false
+        },
+        "taxAmount": {
+          "type": "Edm.Decimal",
+          "nullable": false
+        },
+        "tipAmount": {
+          "type": "Edm.Decimal",
+          "nullable": false
+        },
+        "totalAmount": {
+          "type": "Edm.Decimal",
+          "nullable": false
+        },
+        "totalPayment": {
+          "type": "Edm.Decimal",
+          "nullable": false
+        },
+        "void": {
+          "type": "Edm.Boolean",
+          "nullable": false
+        },
+        "server": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "location": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "grossSales": {
+          "type": "Edm.Decimal",
+          "nullable": false
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "serviceType": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "dailySalesSummaryId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        }
+      }
+    },
+    "SalesPayment": {
+      "entityType": "SalesPayment",
+      "key": [
+        "salespaymentId"
+      ],
+      "fields": {
+        "salespaymentId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "name": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "amount": {
+          "type": "Edm.Decimal",
+          "nullable": false
+        },
+        "comment": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "customerPOSText": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "date": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": false
+        },
+        "isException": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "missingreceipt": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "company": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "location": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "paymenttype": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "salesID": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "houseAccountTransaction": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "transactionDetailID": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "cateringEvent": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "exclude": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "createdOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "modifiedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "dailySalesSummaryId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "paymentGroup": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "createdBy": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "modifiedBy": {
+          "type": "Edm.String",
+          "nullable": true
+        }
+      }
+    },
+    "EntityDeleted": {
+      "entityType": "EntityDeleted",
+      "key": [
+        "entityDeletedId"
+      ],
+      "fields": {
+        "entityDeletedId": {
+          "type": "Edm.Int32",
+          "nullable": false
+        },
+        "entityId": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "entityName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "deletedOn": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": false
+        },
+        "rowVersion": {
+          "type": "Edm.Int64",
+          "nullable": false
+        }
+      }
+    },
+    "PayrollSummary": {
+      "entityType": "PayrollSummary",
+      "key": [
+        "employeeID"
+      ],
+      "fields": {
+        "employeeID": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "payrollID": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "location": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "locationNumber": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "jobCode": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "payRate": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "regularHours": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "overtimeHours": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "doubleOvertime": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "breakPenalty": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "grossReceipts": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "splitShiftPenalty": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "chargeTips": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "declaredTips": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "percentageOfSales": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "percent": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "payrollStart": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "payrollEnd": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        }
+      }
+    },
+    "EmployeeLite": {
+      "entityType": "EmployeeLite",
+      "key": [
+        "employeeId"
+      ],
+      "fields": {
+        "employeeId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "posEmployeeId": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "firstName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "lastName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "birthdate": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "primaryLocation": {
+          "type": "R365.WebApi.Areas.v2.ViewModel.PrimaryLocation",
+          "nullable": true
+        },
+        "primaryJob": {
+          "type": "R365.WebApi.Areas.v2.ViewModel.PrimaryJob",
+          "nullable": true
+        },
+        "payRate": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "paySchedule": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "inactive": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "hireDate": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "terminationDate": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "payrollId": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "otherLocations": {
+          "type": "Collection(R365.WebApi.Areas.v2.ViewModel.OtherLocation)",
+          "nullable": true
+        },
+        "otherJobs": {
+          "type": "Collection(R365.WebApi.Areas.v2.ViewModel.OtherJob)",
+          "nullable": true
+        }
+      }
+    },
+    "EmployeeLiteDto": {
+      "entityType": "EmployeeLiteDto",
+      "key": [
+        "employeeId"
+      ],
+      "fields": {
+        "employeeId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "posEmployeeId": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "firstName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "lastName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "birthdate": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "primaryLocation": {
+          "type": "R365.WebApi.Areas.v2.ViewModel.PrimaryLocation",
+          "nullable": true
+        },
+        "primaryJob": {
+          "type": "R365.WebApi.Areas.v2.ViewModel.PrimaryJob",
+          "nullable": true
+        },
+        "payRate": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "paySchedule": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "inactive": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "hireDate": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "terminationDate": {
+          "type": "Edm.DateTimeOffset",
+          "nullable": true
+        },
+        "payrollId": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "otherJob": {
+          "type": "R365.WebApi.Areas.v2.ViewModel.OtherJob",
+          "nullable": true
+        },
+        "otherLocation": {
+          "type": "R365.WebApi.Areas.v2.ViewModel.OtherLocation",
+          "nullable": true
+        }
+      }
+    },
+    "MenuItemCategory": {
+      "entityType": "MenuItemCategory",
+      "key": [
+        "menuItemId"
+      ],
+      "fields": {
+        "menuItemId": {
+          "type": "Edm.Int64",
+          "nullable": false
+        },
+        "menuId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "menuItemName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "menuItemCategory1Id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "menuItemCategory1": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "menuItemCategory2Id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "menuItemCategory2": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "menuItemCategory3Id": {
+          "type": "Edm.Guid",
+          "nullable": true
+        },
+        "menuItemCategory3": {
+          "type": "Edm.String",
+          "nullable": true
+        }
+      }
+    },
+    "SalesEmployeeTax": {
+      "entityType": "SalesEmployeeTax",
+      "key": [
+        "taxId"
+      ],
+      "fields": {
+        "salesId": {
+          "type": "Edm.Guid",
+          "nullable": false
+        },
+        "taxId": {
+          "type": "Edm.Int64",
+          "nullable": false
+        },
+        "taxName": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "taxType": {
+          "type": "Edm.String",
+          "nullable": true
+        },
+        "taxRate": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "taxRateTotalAmount": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "taxableAmount": {
+          "type": "Edm.Decimal",
+          "nullable": true
+        },
+        "inclusiveTax": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        },
+        "taxExempt": {
+          "type": "Edm.Boolean",
+          "nullable": true
+        }
+      }
+    }
+  }
+}

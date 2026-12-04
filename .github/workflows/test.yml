@@ -1,0 +1,30 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - name: Install dev dependencies
+        run: npm ci
+      - name: Tests (offline; live 401 test is skipped without R365_LIVE_TEST)
+        run: npm test
+        env:
+          # Explicitly unset so a repo or runner secret cannot accidentally enable the live test.
+          R365_LIVE_TEST: ""
+          R365_PASSWORD: ""
+          R365_USERNAME: ""
+      - name: Validate plugin.json and mcp.json
+        run: npm run validate

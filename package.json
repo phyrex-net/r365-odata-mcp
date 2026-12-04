@@ -1,0 +1,53 @@
+{
+  "name": "r365-odata-mcp",
+  "version": "0.1.0",
+  "description": "Read-only Restaurant365 (R365) OData MCP server and Agent Plugin: sales checks, GL, locations, and labor.",
+  "license": "MIT",
+  "author": "Preston Pruitt",
+  "type": "commonjs",
+  "main": "server/index.js",
+  "bin": {
+    "r365-odata-mcp": "server/index.js"
+  },
+  "files": [
+    "server/**/*.js",
+    "server/metadata.json",
+    "skills/",
+    "plugin.json",
+    "mcp.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "gen:metadata": "node scripts/gen-metadata.js",
+    "test": "node --test \"test/*.test.js\"",
+    "validate": "node scripts/validate-manifests.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "restaurant365",
+    "r365",
+    "odata",
+    "restaurant"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Polaris-Strategic/r365-odata-mcp.git"
+  },
+  "homepage": "https://github.com/Polaris-Strategic/r365-odata-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Polaris-Strategic/r365-odata-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

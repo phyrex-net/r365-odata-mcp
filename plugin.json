@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "r365-odata",
+  "version": "0.1.0",
+  "description": "Read-only Restaurant365 (R365) OData connector for agents: sales checks, GL transactions, GL accounts, locations, and labor punches, with a thin skill on when to use them.",
+  "author": {
+    "name": "Preston Pruitt"
+  },
+  "keywords": ["restaurant365", "r365", "odata", "restaurant", "accounting", "read-only"]
+}
