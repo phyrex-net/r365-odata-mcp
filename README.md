@@ -61,7 +61,7 @@ Agent Plugins 1.0.0 does not define a portable secrets field in `plugin.json` or
 - **Neighbor-day tickets.** A one-day sales query can include tickets whose `date` (and the `mm/dd/yyyy` at the end of `receiptNumber`) falls on a neighboring day. The result reports `neighborDateTickets`. Set `business_date_only: true` to drop those from totals.
 - **`grossSales` can be 0** on some delivery-platform tickets while `netSales` is filled in. Prefer `netSales` for "sales for the day."
 - **Paging.** R365 does not send `@odata.nextLink`. The server pages with `$top=1000` and `$skip`, dedupes by id, and stops at 20,000 rows (`complete: false` if the ceiling is hit). Rate limit: 750 requests per 15 seconds per instance, shared; a 429 is retried once after `Retry-After`.
-- **Auth errors** name the `domain\user` format and the required roles. Passwords are never logged or echoed. Credentials are sent only to `odata.restaurant365.net`.
+- **Auth errors** name the `domain\user` format and the required roles. Passwords are never logged or echoed. Credentials are sent only to `odata.restaurant365.net`, unless you deliberately override `R365_ODATA_BASE_URL` to a loopback test server.
 
 ## Client configuration
 
