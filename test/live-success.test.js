@@ -1,23 +1,27 @@
 'use strict';
-// Optional live check of the SUCCESS path: with real R365 credentials, prove that a
-// read-only tool returns data rather than merely rejecting bad credentials.
+// Optional live check of the SUCCESS path: with real R365 credentials, prove that read-only
+// tools return data rather than merely rejecting bad credentials.
 //
-// The existing live-401 test proves rejection. This one proves the promise the launch
-// copy makes — that an agent can actually query Restaurant365 — so it is the test a
-// maintainer should run before announcing a release.
+// The existing live-401 test proves rejection. This one proves the promise the launch copy
+// makes — that an agent can actually query Restaurant365 — so it is the test a maintainer
+// should run before announcing a release.
 //
 // Skipped in CI and in default `npm test`. To run it:
 //   R365_LIVE_TEST=1 R365_USERNAME='DOMAIN\user' R365_PASSWORD='…' npm test
 //
-// It performs ONE request against r365_list_locations and asserts a non-error result.
-// If the tenant has no locations visible to that user, the tool still succeeds with an
-// empty list; the assertion is on the absence of an error, not on row count.
+// Two calls, because the copy names sales checks first:
+//   - r365_list_locations  — proves auth + shape mapping; a real tenant has locations.
+//   - r365_sales_checks    — proves date-splitting/paging/totals. ZERO ROWS IS A PASS:
+//     R365 only populates sales after it polls the Daily Sales Summary, so a
+//     yesterday→today window on a fresh day (or a test tenant) is legitimately empty.
+//     Asserting rows here would fail on healthy software and teach the operator to
+//     distrust the result.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { startMcp } = require('./helpers');
 
-test('live: real credentials -> r365_list_locations returns a non-error result', async (t) => {
+test('live: real credentials -> locations and sales checks succeed', async (t) => {
   if (process.env.R365_LIVE_TEST !== '1') {
     return t.skip('Skipped without R365_LIVE_TEST=1 (CI and default npm test stay offline).');
   }
@@ -30,9 +34,6 @@ test('live: real credentials -> r365_list_locations returns a non-error result',
   const c = startMcp({ R365_USERNAME: username, R365_PASSWORD: password });
   await c.rpc('initialize', { protocolVersion: '2025-06-18' });
 
-  // Two calls, because the launch copy names sales checks first: locations proves auth and
-  // shape mapping, sales checks proves the date-splitting, paging and totals path a buyer
-  // exercises first. A single-endpoint check would leave that untested.
   const today = new Date();
   const yesterday = new Date(today.getTime() - 24 * 60 * 60 * 1000);
   const iso = (d) => d.toISOString().slice(0, 10);
@@ -60,8 +61,27 @@ test('live: real credentials -> r365_list_locations returns a non-error result',
     }
 
     assert.equal(r.result.isError, undefined, `${name} failed: ${text.slice(0, 200)}`);
-    assert.ok(text.length > 0, `${name} returned an empty result`);
     assert.doesNotMatch(text, /HTTP 401|credentials are not configured/i, `${name} auth failed: ${text.slice(0, 200)}`);
+
+    let payload;
+    try {
+      payload = JSON.parse(text);
+    } catch {
+      payload = undefined;
+    }
+
+    if (name === 'r365_list_locations') {
+      assert.ok(payload && Array.isArray(payload.locations), `${name}: expected a locations array, got: ${text.slice(0, 160)}`);
+      assert.ok(payload.locations.length > 0, `${name}: no visible locations — check the connector user's Location Access`);
+    }
+
+    if (name === 'r365_sales_checks') {
+      assert.ok(payload && typeof payload.count === 'number', `${name}: expected a count field, got: ${text.slice(0, 160)}`);
+      assert.equal(typeof payload.complete, 'boolean', `${name}: expected a complete flag`);
+      if (payload.count === 0) {
+        t.diagnostic('sales_checks returned 0 rows — valid when R365 has not polled the DSS for this window yet');
+      }
+    }
   }
 
   await c.close();
