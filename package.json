@@ -37,11 +37,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Polaris-Strategic/r365-odata-mcp.git"
+    "url": "git+https://github.com/phyrex-net/r365-odata-mcp.git"
   },
-  "homepage": "https://github.com/Polaris-Strategic/r365-odata-mcp#readme",
+  "homepage": "https://github.com/phyrex-net/r365-odata-mcp#readme",
   "bugs": {
-    "url": "https://github.com/Polaris-Strategic/r365-odata-mcp/issues"
+    "url": "https://github.com/phyrex-net/r365-odata-mcp/issues"
   },
   "publishConfig": {
     "access": "public"
