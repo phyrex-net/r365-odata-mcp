@@ -22,7 +22,7 @@
   ],
   "scripts": {
     "gen:metadata": "node scripts/gen-metadata.js",
-    "test": "node --test \"test/*.test.js\"",
+    "test": "node --test test/client.test.js test/live-401.test.js test/mcp.test.js test/unit.test.js",
     "validate": "node scripts/validate-manifests.js"
   },
   "engines": {
