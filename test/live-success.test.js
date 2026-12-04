@@ -30,23 +30,39 @@ test('live: real credentials -> r365_list_locations returns a non-error result',
   const c = startMcp({ R365_USERNAME: username, R365_PASSWORD: password });
   await c.rpc('initialize', { protocolVersion: '2025-06-18' });
 
-  let r;
-  try {
-    r = await c.call('r365_list_locations', {});
-  } catch (e) {
-    await c.close();
-    return t.skip(`R365 did not answer in time: ${e.message.slice(0, 60)}`);
+  // Two calls, because the launch copy names sales checks first: locations proves auth and
+  // shape mapping, sales checks proves the date-splitting, paging and totals path a buyer
+  // exercises first. A single-endpoint check would leave that untested.
+  const today = new Date();
+  const yesterday = new Date(today.getTime() - 24 * 60 * 60 * 1000);
+  const iso = (d) => d.toISOString().slice(0, 10);
+
+  const calls = [
+    ['r365_list_locations', {}],
+    ['r365_sales_checks', { start_date: iso(yesterday), end_date: iso(today) }],
+  ];
+
+  for (const [name, args] of calls) {
+    let r;
+    try {
+      r = await c.call(name, args);
+    } catch (e) {
+      await c.close();
+      return t.skip(`R365 did not answer ${name} in time: ${e.message.slice(0, 60)}`);
+    }
+
+    const text = c.text(r);
+
+    // Infrastructure problems are not failures of this package.
+    if (/Network error|HTTP 5\d\d/.test(text)) {
+      await c.close();
+      return t.skip(`R365 unreachable for ${name}: ${text.slice(0, 80)}`);
+    }
+
+    assert.equal(r.result.isError, undefined, `${name} failed: ${text.slice(0, 200)}`);
+    assert.ok(text.length > 0, `${name} returned an empty result`);
+    assert.doesNotMatch(text, /HTTP 401|credentials are not configured/i, `${name} auth failed: ${text.slice(0, 200)}`);
   }
 
-  const text = c.text(r);
   await c.close();
-
-  // Infrastructure problems are not failures of this package.
-  if (/Network error|HTTP 5\d\d/.test(text)) {
-    return t.skip(`R365 unreachable or unavailable right now: ${text.slice(0, 80)}`);
-  }
-
-  assert.equal(r.result.isError, undefined, `expected success, got: ${text.slice(0, 200)}`);
-  assert.ok(text.length > 0, 'expected a non-empty tool result');
-  assert.doesNotMatch(text, /HTTP 401|credentials are not configured/i, `auth failed: ${text.slice(0, 200)}`);
 });
