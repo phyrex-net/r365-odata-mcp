@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.phyrex-net/r365-odata-mcp",
+  "title": "Restaurant365 OData",
+  "description": "Read-only Restaurant365 OData server for sales checks, GL, locations, and labor.",
+  "repository": {
+    "url": "https://github.com/phyrex-net/r365-odata-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "r365-odata-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "R365_USERNAME",
+          "description": "Restaurant365 API username (domain\\user)",
+          "isRequired": true,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "R365_PASSWORD",
+          "description": "Restaurant365 API password",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "R365_CREDENTIALS_FILE",
+          "description": "Optional path to a JSON credentials file",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
