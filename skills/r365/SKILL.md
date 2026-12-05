@@ -5,6 +5,16 @@ description: Use when the user asks about Restaurant365 (R365) data - daily/peri
 
 # R365 (read-only)
 
+## Setup (once, before the tools will answer)
+
+The tools come from the `r365-odata-mcp` server. Install it, then register it with your client:
+
+1. **Install the server** — `npm install -g https://github.com/phyrex-net/r365-odata-mcp/releases/download/v0.1.0/r365-odata-mcp-0.1.0.tgz` (once published to npm, `npx -y r365-odata-mcp` works instead).
+2. **Provide credentials** — either environment variables `R365_USERNAME` (format `Domain\Username`) and `R365_PASSWORD`, or a JSON file (`{"username":"Domain\\Username","password":"…"}`) pointed at by `R365_CREDENTIALS_FILE`. Credentials are only ever sent to `odata.restaurant365.net`.
+3. **Register the server** — a stdio entry in your client's MCP config:
+   `{"mcpServers":{"r365-odata":{"command":"r365-odata-mcp","env":{"R365_USERNAME":"Domain\\Username","R365_PASSWORD":"…"}}}}`
+4. **R365 side** — the OData connector must be enabled on the instance, and the user needs the Accounting Clerk or Full Access role.
+
 Use the `r365_*` tools from the `r365-odata` MCP server. Everything is read-only; nothing here can create, edit, approve, or delete R365 data. If asked to write to R365, say it is out of scope.
 
 ## Pick the tool
